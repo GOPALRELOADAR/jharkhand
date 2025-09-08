@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand AI Tourism Recommendation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px;
+            min-height: 600px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-header {
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .nav-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #667eea;
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .slide-indicator {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .safety-features {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .logo-text {
+            text-align: center;
+            font-size: 3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title & Overview -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>🌟 Jharkhand Smart Tourism</h1>
+                <p class="subtitle">AI-Powered Regional Tourism Recommendation System</p>
+            </div>
+            <div class="logo-text">झारखंड पर्यटन</div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🤖 AI Chatbot</h4>
+                    <p>Multilingual support (Hindi, Santhali, Ho, Mundari) for personalized travel recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🗺️ Interactive Maps</h4>
+                    <p>Google Maps API integration with geo-fencing for restricted areas</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌿 Eco-Tourism Focus</h4>
+                    <p>Promoting sustainable tourism to natural heritage sites</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Official Dashboard</h4>
+                    <p>Real-time monitoring and trend analysis for tourism officials</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Core Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Core Features & Safety Measures</h2>
+            </div>
+            
+            <h3>🛡️ Safety & Security Features</h3>
+            <div class="safety-features">
+                <ul>
+                    <li><strong>Geo-Fencing Technology:</strong> Automatic alerts for restricted/unsafe areas</li>
+                    <li><strong>Time-Based Recommendations:</strong> Avoid suggesting visits after evening to certain locations</li>
+                    <li><strong>Emergency Integration:</strong> Nearby police stations, hospitals displayed on map</li>
+                    <li><strong>Real-time Safety Alerts:</strong> Weather warnings, local disturbances, etc.</li>
+                </ul>
+            </div>
+
+            <h3>🎫 Booking & Verification System</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>National Park Tickets</h4>
+                    <ul>
+                        <li>Online booking for Betla, Dalma Wildlife Sanctuary</li>
+                        <li>Guide verification system</li>
+                        <li>Secure payment gateway</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Transportation Integration</h4>
+                    <ul>
+                        <li>Public transport tracking (like Chalo app)</li>
+                        <li>Auto/taxi booking</li>
+                        <li>Route optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Cultural & Local Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Cultural Integration & Local Economy</h2>
+            </div>
+            
+            <h3>🎭 Cultural Highlights</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Traditional Equipment Display</h4>
+                    <p>Showcasing tribal hunting tools, musical instruments, traditional crafts</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Local Languages</h4>
+                    <p>Content in Hindi, Santhali, Ho, Mundari, Kurukh, and English</p>
+                </div>
+            </div>
+
+            <h3>🍜 Local Cuisine Guide</h3>
+            <div class="highlight-box">
+                <p><strong>Popular Dishes:</strong> Dhuska, Rugra, Bamboo Shoot Curry, Handia (rice beer), Thekua, Chilka Roti</p>
+                <p><strong>Food Streets:</strong> Similar to Indore's Chappan Dukan, highlight Ranchi's Main Road, Jamshedpur's Bistupur Market</p>
+            </div>
+
+            <h3>💎 Mineral Tourism</h3>
+            <ul>
+                <li><strong>Coal Mines:</strong> Educational tours to Dhanbad (safely managed areas)</li>
+                <li><strong>Mica Mines:</strong> Koderma district heritage tours</li>
+                <li><strong>Iron Ore:</strong> Noamundi mines visitor center</li>
+                <li><strong>Copper:</strong> Ghatsila copper project museum</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: AI Chatbot Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>AI Chatbot Capabilities</h2>
+            </div>
+            
+            <h3>🤖 Intelligent Recommendations</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Trip Planning Assistant</h4>
+                    <ul>
+                        <li>Duration-based itineraries (1-7 days)</li>
+                        <li>Budget estimation and optimization</li>
+                        <li>Season-specific suggestions</li>
+                        <li>Group size customization</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Multilingual Support</h4>
+                    <ul>
+                        <li>Voice and text input</li>
+                        <li>Regional dialect recognition</li>
+                        <li>Audio guides in local languages</li>
+                        <li>Translation services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>💬 Sample Interactions</h3>
+            <div class="highlight-box">
+                <p><strong>User:</strong> "Ranchi me 2 din ke liye ghumne ki jagah batao, budget 5000"</p>
+                <p><strong>Bot:</strong> "आपके बजट में Rock Garden (₹25), Tagore Hill (₹20), और Hundru Falls (₹10) देख सकते हैं। Total: ₹2500 hotel, ₹1500 food, ₹1000 transport."</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Technical Architecture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Technical Implementation</h2>
+            </div>
+            
+            <h3>🔧 Technology Stack</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">React/Angular Frontend</span>
+                <span class="tech-badge">Node.js Backend</span>
+                <span class="tech-badge">MongoDB Database</span>
+                <span class="tech-badge">Google Maps API</span>
+                <span class="tech-badge">DialogFlow/Rasa NLU</span>
+                <span class="tech-badge">Payment Gateway</span>
+                <span class="tech-badge">WebSocket (Real-time)</span>
+            </div>
+
+            <h3>📊 Admin Dashboard Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Analytics & Monitoring</h4>
+                    <ul>
+                        <li>Visitor trends and patterns</li>
+                        <li>Popular destinations tracking</li>
+                        <li>Revenue analytics</li>
+                        <li>Safety incident reports</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Content Management</h4>
+                    <ul>
+                        <li>Update tourist spot information</li>
+                        <li>Manage geo-fence boundaries</li>
+                        <li>Alert system management</li>
+                        <li>Guide verification system</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Implementation & Benefits -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Implementation Strategy & Benefits</h2>
+            </div>
+            
+            <h3>🚀 Phased Rollout Plan</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Phase 1 (Months 1-3)</h4>
+                    <ul>
+                        <li>Basic chatbot with Hindi support</li>
+                        <li>Major tourist spots mapping</li>
+                        <li>Safety feature integration</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>Phase 2 (Months 4-6)</h4>
+                    <ul>
+                        <li>Multilingual expansion</li>
+                        <li>Booking system integration</li>
+                        <li>Admin dashboard launch</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>✨ Expected Benefits</h3>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>40% increase</strong> in eco-tourism visits</li>
+                    <li><strong>Enhanced safety</strong> through geo-fencing and real-time alerts</li>
+                    <li><strong>Local economy boost</strong> through market and cuisine promotion</li>
+                    <li><strong>Better tourist experience</strong> with multilingual support</li>
+                    <li><strong>Data-driven decisions</strong> for tourism department</li>
+                </ul>
+            </div>
+
+            <h3>📞 Support System</h3>
+            <p>24/7 helpline integration | Feedback collection | Community engagement forums</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-indicator" id="slideIndicator">Slide 1 of 6</span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicator = document.getElementById('slideIndicator');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            slides[currentSlide - 1].classList.add('active');
+            
+            indicator.textContent = `Slide ${currentSlide} of ${totalSlides}`;
+            
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>
